@@ -37,15 +37,32 @@
     "publishUnsavedBody": "You have unsaved changes. They're saved to the draft first, then published."
   },
   "preview": {
-    "button": "Preview",
-    "title": "Preview",
+    "button": "Page",
+    "title": "Page",
     "desktop": "Desktop",
     "phone": "Phone",
     "fullscreen": "Full screen",
     "exitFullscreen": "Exit full screen",
     "loading": "Loading the preview…",
     "live": "Updates as you type",
-    "afterSave": "Updates after Save draft"
+    "afterSave": "Updates after Save draft",
+    "edit": "Edit",
+    "view": "Preview",
+    "editing": "Click a text to type, hover a section or a list for its controls",
+    "uploading": "Uploading…",
+    "onPage": {
+      "add": "Add {item}",
+      "addSection": "Add section",
+      "remove": "Remove",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "duplicate": "Duplicate",
+      "hide": "Hide",
+      "show": "Show",
+      "hidden": "Hidden",
+      "replace": "Replace",
+      "fields": "Fields"
+    }
   },
   "pane": {
     "close": "Close",

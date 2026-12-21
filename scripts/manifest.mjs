@@ -493,19 +493,22 @@ function rendererTemplate({ pascal, type, exportName }) {
 import type { ${exportName} } from "@/content/blocks/${type}";
 import { Band, SectionHeading } from "@/components/site/sections/blocks";
 
-/** Plain React over the block content; field(...) marks texts for the click-to-edit of the CMS preview. */
-export function ${pascal}({ id, content, field }: BlockProps<typeof ${exportName}>) {
+/**
+ * Plain React over the block content. edit(...) marks what editors change on the page in the CMS:
+ * a text is typed into, a list gets "+ Add", an item ↑ ↓ ×. On the site it adds nothing.
+ */
+export function ${pascal}({ id, content, edit }: BlockProps<typeof ${exportName}>) {
   return (
     <Band labelledBy={${tick}\${id}-title${tick}}>
-      <SectionHeading titleId={${tick}\${id}-title${tick}} eyebrow={content.eyebrow} title={content.title} intro={content.intro} field={field} />
-      <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
+      <SectionHeading titleId={${tick}\${id}-title${tick}} eyebrow={content.eyebrow} title={content.title} intro={content.intro} edit={edit} />
+      <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-3" {...edit("items")}>
         {content.items.map((item, i) => (
-          <li key={i} className="flex flex-col gap-2 rounded-2xl border bg-card p-6">
-            <h3 className="m-0 font-display text-lg font-semibold" {...field("items", i, "title")}>
+          <li key={i} className="flex flex-col gap-2 rounded-2xl border bg-card p-6" {...edit("items", i)}>
+            <h3 className="m-0 font-display text-lg font-semibold" {...edit("items", i, "title")}>
               {item.title}
             </h3>
             {item.body && (
-              <p className="m-0 text-base leading-relaxed text-muted-foreground" {...field("items", i, "body")}>
+              <p className="m-0 text-base leading-relaxed text-muted-foreground" {...edit("items", i, "body")}>
                 {item.body}
               </p>
             )}

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { parseBlocks, type StoredBlock } from "@/framework/content/blocks";
 import { RenderBlocks } from "@/framework/content/ui/RenderBlocks";
-import { enablePreviewSelect, useLivePreview } from "@/framework/preview/client";
+import { enablePreviewEditing, useLivePreview } from "@/framework/preview/client";
 import { allBlocks } from "@/content/blocks";
 import { blockComponents } from "@/components/site/blocks";
 
@@ -51,6 +51,6 @@ export function LivePageSections({
     locale,
     map: (draft) => keepResolved(parseBlocks(draft.sections, allBlocks), sections),
   });
-  useEffect(() => enablePreviewSelect(), []);
+  useEffect(() => enablePreviewEditing(), []);
   return <RenderBlocks blocks={live} components={blockComponents} data={data} preview={{ field: "sections" }} />;
 }

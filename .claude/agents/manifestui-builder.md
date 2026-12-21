@@ -39,7 +39,7 @@ Follow AGENTS.md › Recipes exactly. The points people get wrong:
 
 **Blocks** (`src/content/blocks/<type>.ts` + `src/components/site/blocks/<Name>.tsx`)
 - Start with `pnpm manifest block <name>`. Fields come from `@/framework/content` (`text`, `richText`, `media`, `link`, `reference`, `choice`, `list`, `group`); labels use `L(en, ro)`, and `defaults` cover `en` and `ro`, with links as `{ label, href: { kind: "url", href } }`.
-- The definition file imports no React and nothing from the site. The renderer is plain React over `content`; spread `field("path", …)` on what editors click in the preview; interactive parts go in a `"use client"` child component.
+- The definition file imports no React and nothing from the site. The renderer is plain React over `content`; spread `edit("path", …)` on what editors change on the page (texts showing the stored text, images, each list and each item: `edit("items")`, `edit("items", i)`); interactive parts go in a `"use client"` child component.
 - Database data comes from `defineBlockLoader` in `src/components/site/blocks/data.ts`, received as `data`. Never query tables from a renderer.
 - Never rename a block `type` or a content type `name`, and keep stored shapes compatible: add fields, don't rename them.
 

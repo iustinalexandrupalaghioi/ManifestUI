@@ -2,13 +2,7 @@
 
 import { useTransition } from "react";
 import { useTranslations } from "next-intl";
-import {
-  ArrowLeftIcon,
-  LogOutIcon,
-  ShieldIcon,
-  SlidersHorizontalIcon,
-  UserIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, LogOutIcon, ShieldIcon, UserIcon } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -17,17 +11,12 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { logout } from "@/framework/authentication/actions/logout";
 import { getQueryClient } from "@/framework/lib/queryClient";
 import { PERMISSIONS_QUERY_KEY } from "@/framework/authorization/cache/permissions";
 import { CURRENT_USER_QUERY_KEY } from "@/framework/authorization/cache/currentUserId";
-import { LocaleMenuSub } from "@/framework/components/partials/LocaleSwitcher";
-import { ThemeMenuSub } from "@/framework/components/partials/ThemeSwitcher";
 
 function initials(label: string): string {
   const parts = label.trim().split(/\s+/);
@@ -75,16 +64,6 @@ export function UserMenu({
             {tSite("profile")}
           </Link>
         </DropdownMenuItem>
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>
-            <SlidersHorizontalIcon className="text-muted-foreground" />
-            {tSite("preferences")}
-          </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent>
-            <LocaleMenuSub label={tSite("language")} />
-            <ThemeMenuSub label={tSite("theme")} />
-          </DropdownMenuSubContent>
-        </DropdownMenuSub>
         {inCms ? (
           <DropdownMenuItem asChild>
             <Link href="/">

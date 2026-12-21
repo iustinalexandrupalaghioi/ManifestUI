@@ -17,18 +17,21 @@ export function SidePane({
   actions,
   onClose,
   fullscreen = false,
+  wide = false,
   children,
 }: {
   title: ReactNode;
   actions?: ReactNode;
   onClose: () => void;
   fullscreen?: boolean;
+  /** Starts at about 60% of the window (the page being edited), instead of 560px. */
+  wide?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("Content.pane");
-  const [width, setWidth] = useState(560);
+  const clamp = (value: number) => Math.min(1600, Math.max(320, value));
+  const [width, setWidth] = useState(() => (wide && typeof window !== "undefined" ? clamp(Math.round(window.innerWidth * 0.6)) : 560));
   const start = useRef<{ x: number; width: number } | null>(null);
-  const clamp = (value: number) => Math.min(1200, Math.max(320, value));
   return (
     <aside
       className={
@@ -44,7 +47,7 @@ export function SidePane({
         aria-label={t("resize")}
         aria-valuenow={width}
         aria-valuemin={320}
-        aria-valuemax={1200}
+        aria-valuemax={1600}
         tabIndex={0}
         hidden={fullscreen}
         className="absolute top-0 -left-1.5 z-10 h-full w-3 cursor-col-resize focus-visible:bg-primary/20"

@@ -208,7 +208,8 @@ export function BlocksField({ name, schema, label, disabled }: { name: string; s
   );
 }
 
-function BlockPicker({
+/** The Add block dialog: the allowed blocks, searchable (also opened from "+ Add section" on the page). */
+export function BlockPicker({
   open,
   onOpenChange,
   allowed,

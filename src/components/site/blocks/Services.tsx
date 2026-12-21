@@ -22,7 +22,7 @@ const asImage = (value: unknown) =>
  * Services as cards or a carousel: the chosen ones, or every published service
  * (`data`, from the block's loader in ./data.ts) when none are chosen.
  */
-export function Services({ id, content: c, data, field }: BlockProps<typeof servicesBlock, ServiceSummary[]>) {
+export function Services({ id, content: c, data, edit }: BlockProps<typeof servicesBlock, ServiceSummary[]>) {
   const locale = useLocale();
   const chosen = (c.entries as unknown[]).filter(isEntry);
   const cards: (ServiceCardContent & { key: string })[] = chosen.length
@@ -43,7 +43,7 @@ export function Services({ id, content: c, data, field }: BlockProps<typeof serv
 
   return (
     <Band id="services" labelledBy={`${id}-title`}>
-      <SectionHeading titleId={`${id}-title`} eyebrow={c.eyebrow} title={c.title} intro={c.intro} field={field} />
+      <SectionHeading titleId={`${id}-title`} eyebrow={c.eyebrow} title={c.title} intro={c.intro} edit={edit} />
       {cards.length > 0 &&
         (c.layout === "carousel" ? (
           <Carousel label={c.title}>
@@ -52,7 +52,7 @@ export function Services({ id, content: c, data, field }: BlockProps<typeof serv
             ))}
           </Carousel>
         ) : (
-          <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3" {...field("entries")}>
+          <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3" {...edit("entries")}>
             {cards.map(({ key, ...card }) => (
               <ServiceCard key={key} card={card} />
             ))}

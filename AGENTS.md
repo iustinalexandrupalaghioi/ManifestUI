@@ -88,8 +88,8 @@ A complete feature usually spans both surfaces: a **table** in `src/db/schema`, 
 **A block** (a page section):
 1. `pnpm manifest block <name>` writes `src/content/blocks/<type>.ts` (`defineBlock({ type, label, fields, defaults })`) and `src/components/site/blocks/<Name>.tsx` (the renderer), and registers both (`allBlocks` order = the Add block menu; `blockComponents`).
 2. Fields from the helpers in `@/framework/content`; `defaults` for `en` and `ro`.
-3. The renderer is plain React over `content`; spread `field("path", …)` on what editors should click in the preview. Interactive parts go in a `"use client"` component it renders. Database data comes from a loader in `src/components/site/blocks/data.ts` (`defineBlockLoader`), received as `data`.
-4. Deploy, then add it to a page in Content › Pages, Save draft, Publish.
+3. The renderer is plain React over `content`; spread `edit("path", …)` on what editors change on the page: texts (showing the stored text, nothing else inside), images, each list (`edit("items")`) and each item (`edit("items", i)`). The field's type decides how it's edited; sections get their bar without a marker. Interactive parts go in a `"use client"` component it renders. Database data comes from a loader in `src/components/site/blocks/data.ts` (`defineBlockLoader`), received as `data`.
+4. Deploy, then add it to a page in Content › Pages (on the page: "+ Add section"), edit it there, Save draft, Publish.
 
 **Entries on their own pages**: build the route under `(site)/`, read with `getEntry(type, { slug, locale })` and `listSlugs(type)` for `generateStaticParams` (cached and refreshed on publish; never query content tables from site code). Example: `src/app/[locale]/(site)/services/[slug]/page.tsx` with `src/components/site/internal/services/content.ts`.
 
