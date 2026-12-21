@@ -44,7 +44,12 @@ export async function AppNavBar({
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        {/* Signed in, language and theme are in the account menu; on phones also in the ☰ menu. */}
+        {/* Language, theme, then the avatar (its menu is only the account).
+            On phones language and theme move into the ☰ menu. */}
+        <div className="hidden items-center gap-2 sm:flex">
+          <LocaleSwitcher label={tSite("language")} />
+          <ThemeSwitcher variant="ghost" size="icon" label={tSite("theme")} className="rounded-[10px] text-foreground/85" />
+        </div>
         {isAuthenticated ? (
           <UserMenu
             displayName={displayName}
@@ -52,15 +57,9 @@ export async function AppNavBar({
             canAccessCms={canAccessCms}
           />
         ) : (
-          <>
-            <div className="hidden items-center gap-2 sm:flex">
-              <LocaleSwitcher label={tSite("language")} />
-              <ThemeSwitcher label={tSite("theme")} />
-            </div>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/auth/login">{t("login")}</Link>
-            </Button>
-          </>
+          <Button asChild variant="ghost" size="sm">
+            <Link href="/auth/login">{t("login")}</Link>
+          </Button>
         )}
       </div>
     </nav>

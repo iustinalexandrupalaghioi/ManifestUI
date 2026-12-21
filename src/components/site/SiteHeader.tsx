@@ -6,6 +6,8 @@ import type { headerBlock } from "@/content/blocks/navigation";
 import { Link } from "@/i18n/navigation";
 import { MobileNav, type NavItem } from "@/components/site/MobileNav";
 import { AccountMenu } from "@/components/site/session/AccountMenu";
+import { LanguageToggle } from "@/components/site/LanguageToggle";
+import { ThemeSwitcher } from "@/framework/components/partials/ThemeSwitcher";
 import { cmsHref, isExternalHref, SiteLink, toSiteHref } from "@/components/site/SiteLink";
 
 export type SiteHeaderContent = z.output<typeof headerBlock.fields>;
@@ -58,6 +60,9 @@ export function SiteHeader({ content: c }: { content: SiteHeaderContent }) {
 
         {/* Desktop actions */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          {/* Language, theme and the avatar, as in the CMS and Studio toolbars. */}
+          <LanguageToggle label={tSite("language")} />
+          <ThemeSwitcher variant="ghost" size="icon" label={tSite("theme")} className="rounded-[10px] text-foreground/85" />
           <AccountMenu loginLabel={t("login")} linkClassName={linkClass} />
           {cta && (
             <SiteLink

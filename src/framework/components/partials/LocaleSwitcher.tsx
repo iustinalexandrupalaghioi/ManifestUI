@@ -5,6 +5,7 @@ import { useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -58,19 +59,50 @@ function LocaleRadioItems({
   );
 }
 
-// Standalone trigger, used as its own button in the site, CMS and studio
-// navbars.
+/**
+ * The toolbar language switch (CMS and Studio navbars, the CMS ☰ menu): with up
+ * to three languages a visible EN / RO segmented control, the current one marked;
+ * with more, an icon button that opens the list.
+ */
 export function LocaleSwitcher({
   size = "sm",
   label,
+  className,
 }: {
   size?: "sm" | "icon-sm" | "icon";
-  /** Accessible name for the icon-only trigger. */
+  /** Accessible name of the switch. */
   label?: string;
+  className?: string;
 } = {}) {
   const { locale, isPending, setLocale } = useLocaleSwitch();
 
   if (routing.locales.length <= 1) return null;
+
+  if (routing.locales.length <= 3)
+    return (
+      <div role="group" aria-label={label} className={cn("flex items-center rounded-md border p-0.5", className)}>
+        {routing.locales.map((code) => {
+          const current = code === locale;
+          return (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              aria-label={LOCALE_NAMES[code] ?? code}
+              aria-pressed={current}
+              disabled={isPending}
+              onClick={() => !current && setLocale(code)}
+              className={cn(
+                "flex h-7 min-w-8 items-center justify-center rounded-[5px] px-1.5 text-xs font-semibold uppercase outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                current ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {code}
+            </button>
+          );
+        })}
+      </div>
+    );
 
   return (
     <DropdownMenu>
@@ -81,6 +113,7 @@ export function LocaleSwitcher({
           disabled={isPending}
           aria-label={label}
           title={label}
+          className={className}
         >
           <Languages size={16} className="text-muted-foreground" />
         </Button>
