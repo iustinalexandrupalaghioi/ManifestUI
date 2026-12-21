@@ -122,7 +122,8 @@ export function createDetailPage<
     const tContent = useTranslations("Content");
     // The live preview beside the tabs (previewable types with an address, every field in a tab).
     const canPreview = !!(content?.previewable && content.url && config.formInTabs);
-    const [previewOpen, setPreviewOpen] = useState(false);
+    // Previewable entries open on their page (edited there; the tabs hold the other fields).
+    const [previewOpen, setPreviewOpen] = useState(canPreview);
     const resolvedLabels = {
       singular: resolveLabel(labels.singular, locale),
       plural: resolveLabel(labels.plural, locale),
@@ -372,6 +373,7 @@ export function createDetailPage<
                               entryId={String((item as Record<string, unknown>).entryId ?? "")}
                               locale={String((item as Record<string, unknown>).locale ?? "")}
                               version={dataUpdatedAt}
+                              editable={canUpdate}
                               onClose={() => setPreviewOpen(false)}
                               onSelectField={(name) => {
                                 // Clicked in the preview: show its tab, then the field (opening its block).

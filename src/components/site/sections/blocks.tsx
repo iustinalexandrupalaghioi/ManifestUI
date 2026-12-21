@@ -4,7 +4,7 @@
  * used on the server and in the browser (the CMS preview).
  */
 import type { ReactNode } from "react";
-import type { FieldMarker } from "@/framework/content/ui/RenderBlocks";
+import type { EditMarker } from "@/framework/content/ui/RenderBlocks";
 import { cn } from "@/lib/utils";
 import { Reveal } from "../landing/motion";
 import { ArrowRightIcon } from "lucide-react";
@@ -61,7 +61,7 @@ export function SectionTitle({ children, className, id }: { children: ReactNode;
   );
 }
 
-const none: FieldMarker = () => ({});
+const none: EditMarker = () => ({});
 
 /**
  * A block's eyebrow, title and optional intro (fields `eyebrow`, `title` and
@@ -73,27 +73,27 @@ export function SectionHeading({
   title,
   intro,
   introKey = "intro",
-  field = none,
+  edit = none,
 }: {
   titleId: string;
   eyebrow?: string;
   title?: string;
   intro?: string;
   introKey?: string;
-  field?: FieldMarker;
+  edit?: EditMarker;
 }) {
   return (
     <Reveal className="flex flex-col gap-4">
       {eyebrow && (
-        <p className={eyebrowClass} {...field("eyebrow")}>
+        <p className={eyebrowClass} {...edit("eyebrow")}>
           {eyebrow}
         </p>
       )}
-      <h2 id={titleId} className={sectionTitleClass} {...field("title")}>
+      <h2 id={titleId} className={sectionTitleClass} {...edit("title")}>
         {title}
       </h2>
       {intro && (
-        <p className="m-0 max-w-160 text-lg leading-relaxed text-muted-foreground" {...field(introKey)}>
+        <p className="m-0 max-w-160 text-lg leading-relaxed text-muted-foreground" {...edit(introKey)}>
           {intro}
         </p>
       )}
@@ -106,12 +106,12 @@ export function CallsToAction({
   primary,
   secondary,
   locale,
-  field = none,
+  edit = none,
 }: {
   primary?: { label: string; href: unknown };
   secondary?: { label: string; href: unknown };
   locale: string;
-  field?: FieldMarker;
+  edit?: EditMarker;
 }) {
   const show = (link?: { label: string; href: unknown }) => !!link?.label && !!cmsHref(link.href, locale);
   if (!show(primary) && !show(secondary)) return null;
@@ -119,13 +119,13 @@ export function CallsToAction({
     <div className="flex flex-col gap-3 sm:flex-row">
       {show(primary) && (
         <SiteLink href={cmsHref(primary!.href, locale)} className={cn(ctaPrimary, "w-full sm:w-auto")}>
-          <span {...field("primary", "label")}>{primary!.label}</span>
+          <span {...edit("primary", "label")}>{primary!.label}</span>
           <ArrowRightIcon className="size-4.5" aria-hidden />
         </SiteLink>
       )}
       {show(secondary) && (
         <SiteLink href={cmsHref(secondary!.href, locale)} className={cn(ctaSecondary, "w-full sm:w-auto")}>
-          <span {...field("secondary", "label")}>{secondary!.label}</span>
+          <span {...edit("secondary", "label")}>{secondary!.label}</span>
         </SiteLink>
       )}
     </div>

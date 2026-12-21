@@ -37,15 +37,32 @@
     "publishUnsavedBody": "Ai modificări nesalvate. Se salvează mai întâi în ciornă, apoi se publică."
   },
   "preview": {
-    "button": "Previzualizare",
-    "title": "Previzualizare",
+    "button": "Pagină",
+    "title": "Pagină",
     "desktop": "Desktop",
     "phone": "Telefon",
     "fullscreen": "Ecran complet",
     "exitFullscreen": "Ieși din ecranul complet",
     "loading": "Se încarcă previzualizarea…",
     "live": "Se actualizează pe măsură ce scrii",
-    "afterSave": "Se actualizează după Salvează ciorna"
+    "afterSave": "Se actualizează după Salvează ciorna",
+    "edit": "Editează",
+    "view": "Previzualizare",
+    "editing": "Dă clic pe un text ca să scrii, treci peste o secțiune sau o listă pentru comenzi",
+    "uploading": "Se încarcă…",
+    "onPage": {
+      "add": "Adaugă {item}",
+      "addSection": "Adaugă o secțiune",
+      "remove": "Elimină",
+      "moveUp": "Mută în sus",
+      "moveDown": "Mută în jos",
+      "duplicate": "Duplică",
+      "hide": "Ascunde",
+      "show": "Arată",
+      "hidden": "Ascunsă",
+      "replace": "Înlocuiește",
+      "fields": "Câmpuri"
+    }
   },
   "pane": {
     "close": "Închide",

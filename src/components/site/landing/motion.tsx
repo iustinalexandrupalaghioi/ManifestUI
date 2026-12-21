@@ -39,15 +39,18 @@ export function RevealGroup({
   children,
   className,
   as: Tag = "div",
+  "data-cms-field": marker,
 }: {
   children: ReactNode;
   className?: string;
+  /** An edit marker (`{...edit("items")}`), for editing on the page. */
+  "data-cms-field"?: string;
   as?: "div" | "ol" | "ul";
   /** Kept for API compatibility; the stagger is set in CSS. */
   stagger?: number;
 }) {
   return (
-    <Tag data-reveal-group="" className={className}>
+    <Tag data-reveal-group="" className={className} data-cms-field={marker}>
       {children}
     </Tag>
   );
@@ -57,13 +60,16 @@ export function RevealItem({
   children,
   className,
   as: Tag = "div",
+  "data-cms-field": marker,
 }: {
   children: ReactNode;
   className?: string;
+  /** An edit marker (`{...edit("items")}`), for editing on the page. */
+  "data-cms-field"?: string;
   as?: "div" | "li" | "a";
 }) {
   return (
-    <Tag data-reveal-item="" className={className}>
+    <Tag data-reveal-item="" className={className} data-cms-field={marker}>
       {children}
     </Tag>
   );

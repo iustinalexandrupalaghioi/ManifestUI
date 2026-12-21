@@ -6,30 +6,30 @@ import { CallsToAction, Container, eyebrowClass } from "@/components/site/sectio
 import { cn } from "@/lib/utils";
 
 /** The opening band: title, text and buttons, with the image beside them on wide screens. */
-export function Hero({ id, content: c, field }: BlockProps<typeof heroBlock>) {
+export function Hero({ id, content: c, edit }: BlockProps<typeof heroBlock>) {
   const locale = useLocale();
   return (
     <section aria-labelledby={`${id}-title`} className="border-b bg-surface">
       <Container className={cn("grid items-center gap-10 py-16 lg:py-24", c.image.src && "lg:grid-cols-2")}>
         <div className="flex flex-col gap-6">
           {c.eyebrow && (
-            <p className={eyebrowClass} {...field("eyebrow")}>
+            <p className={eyebrowClass} {...edit("eyebrow")}>
               {c.eyebrow}
             </p>
           )}
           <h1
             id={`${id}-title`}
             className="m-0 font-display text-[clamp(36px,5vw,60px)] leading-[1.05] font-semibold tracking-[-0.02em] text-balance"
-            {...field("title")}
+            {...edit("title")}
           >
             {c.title}
           </h1>
           {c.text && (
-            <p className="m-0 max-w-160 text-lg leading-relaxed text-muted-foreground" {...field("text")}>
+            <p className="m-0 max-w-160 text-lg leading-relaxed text-muted-foreground" {...edit("text")}>
               {c.text}
             </p>
           )}
-          <CallsToAction primary={c.primary} secondary={c.secondary} locale={locale} field={field} />
+          <CallsToAction primary={c.primary} secondary={c.secondary} locale={locale} edit={edit} />
         </div>
         {c.image.src && (
           <Image
@@ -40,7 +40,7 @@ export function Hero({ id, content: c, field }: BlockProps<typeof heroBlock>) {
             sizes="(min-width: 1024px) 600px, 100vw"
             priority
             className="h-auto w-full rounded-2xl border"
-            {...field("image")}
+            {...edit("image")}
           />
         )}
       </Container>

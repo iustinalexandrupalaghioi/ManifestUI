@@ -796,25 +796,34 @@ writes `src/content/blocks/testimonials.ts` (`defineBlock`: type, label, fields,
 ordinary React:
 
 ```tsx
-export function Testimonials({ id, content, field }: BlockProps<typeof testimonialsBlock>) {
+export function Testimonials({ id, content, edit }: BlockProps<typeof testimonialsBlock>) {
   return (
     <Band labelledBy={`${id}-title`}>
-      <SectionHeading titleId={`${id}-title`} eyebrow={content.eyebrow} title={content.title} field={field} />
-      {content.quotes.map((item, i) => (
-        <blockquote key={i} {...field("quotes", i, "quote")}>{item.quote}</blockquote>
-      ))}
+      <SectionHeading titleId={`${id}-title`} eyebrow={content.eyebrow} title={content.title} edit={edit} />
+      <div {...edit("quotes")}>
+        {content.quotes.map((item, i) => (
+          <figure key={i} {...edit("quotes", i)}>
+            <blockquote {...edit("quotes", i, "quote")}>{item.quote}</blockquote>
+            <figcaption {...edit("quotes", i, "name")}>{item.name}</figcaption>
+          </figure>
+        ))}
+      </div>
     </Band>
   );
 }
 ```
 
 - `content` is parsed and typed from the fields: references are entries, links carry `href`.
-- `field(...path)` adds `data-cms-field` in the preview only, so clicking the element opens that
-  field in the CMS. On the public page it adds nothing.
+- `edit(...path)` marks what editors change **on the page** in the CMS. The field's type decides
+  how: a text is typed into (the element must show the text as stored, with nothing else inside),
+  an image gets Replace, a list (`edit("quotes")`) gets "+ Add", an item (`edit("quotes", i)`)
+  gets ↑ ↓ + ×, and choices, links and references open their field in the form when clicked. Each
+  section gets its own bar (move, add above / below, duplicate, hide, remove, Fields) without any
+  marker. On the public page `edit` adds nothing.
 - `data` comes from a loader in `src/components/site/blocks/data.ts`
   (`defineBlockLoader(block, ({ locale }) => …)`), typed with `BlockProps<typeof block, TData>`.
   Pages run only the loaders of the blocks they show.
-- Interactive parts go in a `"use client"` component the renderer renders; spread `field(...)`
+- Interactive parts go in a `"use client"` component the renderer renders; spread `edit(...)`
   props there too.
 - Blocks from shadcn/ui or any library: every hard-coded text becomes a `text()`, every repeated
   array a `list()`, every image a `media()`, layout options a `choice()`.
@@ -836,18 +845,31 @@ actions (`actions.ts`) check the permission first and refresh the caches after
 the commit. Statuses per language: published, draft changes, never published, unpublished, not
 translated.
 
-### Live preview
+### Editing on the page and live preview
 
-With `url` and `previewable: true`, the record toolbar's **Preview** opens the entry's page in a
-resizable pane (Desktop, Phone, Full screen). The CMS asks the server for the frame's address
+With `url` and `previewable: true`, the record opens on the entry's page, in a resizable pane
+beside the tabs (toolbar **Page** shows or hides it; Desktop, Phone, Full screen). For users who
+may update the entry it opens in **Edit** mode: they type on the texts, replace images, and add,
+move, hide and remove list items and sections right on the page; the tabs keep every field,
+including those the page doesn't show (SEO, address, settings). **Preview** mode only shows the
+page. Every change on the page goes into the record's form, so Save draft, Publish, History and
+validation are the same as for the fields. The CMS asks the server for the frame's address
 (`/api/preview?…&secret=`, so the secret never reaches the browser bundle); `/api/preview` checks
 the secret and the user's read permission, turns on draft mode and redirects to the entry's URL.
 `/api/preview/exit` turns it off.
 
 In the frame, the page renders the draft live: the CMS posts it as the editor types
-(`postMessage`, same origin only). Blocks get it through `LivePageSections`. Other pages use the
-standalone helper `@/framework/preview/client` (`useLivePreview`, `cmsField`,
-`enablePreviewSelect`), which imports only React. Set `PREVIEW_SECRET` in `.env`.
+(`postMessage`, same origin only; the messages are in `@/framework/preview/protocol`). With each
+draft the CMS sends what every marked path is (built from the content type's fields by
+`editTargets`), and the page's editing layer (`@/framework/preview/editing`) turns marked texts
+into typeable ones and draws the list and section controls; the page reports each change back and
+the CMS writes it into the form. Blocks get all of it through `LivePageSections`. Other pages use
+the standalone helper `@/framework/preview/client` (`useLivePreview`, `cmsEdit`,
+`enablePreviewEditing`), which imports only React. Set `PREVIEW_SECRET` in `.env`.
+
+Another app that needs the same content reads it from the database through the content layer, or
+from a small route you add (`src/app/api/content/…` calling `getEntry` / `listEntries`): the
+content is plain JSON, independent of the renderers.
 
 ### Reading content
 
@@ -952,9 +974,10 @@ matches nothing, stops the script before anything is written.
 ### Checklist for a new block
 
 1. `pnpm manifest block <name>`, or write both files and register them.
-2. Labels and defaults in every language; `field(...)` on the texts editors should click.
-3. `pnpm typecheck` and `pnpm check:boundaries`, then add it to a page, Save draft, check the
-   preview and publish.
+2. Labels and defaults in every language; `edit(...)` on the texts and images editors change, on
+   each list and on its items.
+3. `pnpm typecheck` and `pnpm check:boundaries`, then add it to a page, edit it on the page,
+   Save draft and publish.
 4. Optionally add it to a seed page in `src/db/seed/site-pages/`; `db:seed:content --dry-run`
    validates it.
 
